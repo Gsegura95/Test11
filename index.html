@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test 11 – Study Guide</title>
+<style>
+body {
+    background-color: #0b1c2d;
+    color: #e6f1ff;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+    color: #7db9ff;
+}
+.question {
+    background: #132f4c;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+button {
+    background: #1e4976;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+button:hover {
+    background: #2969a8;
+}
+.correct { color: #7CFC98; }
+.incorrect { color: #FF7C7C; }
+#score {
+    font-size: 20px;
+    text-align: center;
+    margin-top: 30px;
+}
+</style>
+</head>
+<body>
+
+<h1>Test 11 – Study Guide</h1>
+
+<div id="quiz"></div>
+<button onclick="submitQuiz()">Submit Test</button>
+<div id="score"></div>
+
+<script>
+const questions = [
+{q:"What are the 3 assessments?",a:"Personal, route, and infrastructure",o:["Personal, route, and infrastructure","Personal, criminal, and tactical","Route, weapons, and suspect","Infrastructure, intelligence, and patrol"]},
+{q:"What does RAIN stand for?",a:"Recognize, avoid, isolate, notify",o:["Recognize, avoid, isolate, notify","React, assess, intervene, neutralize","Report, analyze, investigate, neutralize","Recognize, assess, investigate, notify"]},
+{q:"How do you differentiate domestic from international terrorism?",a:"Transcend national boundaries",o:["Transcend national boundaries","Location of the attack","Weapon used","Group ideology"]},
+{q:"How do you define a weapon of mass destruction?",a:"Rocket over 4 ounces, missile over a quarter ounce",o:["Rocket over 4 ounces, missile over a quarter ounce","Any explosive device","Any firearm used publicly","Chemical agents only"]},
+{q:"What type of facility is a sports arena?",a:"Commercial facility",o:["Commercial facility","Government facility","Critical infrastructure","Public trust facility"]},
+{q:"What type of facility is police, fire, EMS?",a:"Emergency services",o:["Emergency services","Public trust","Commercial","Critical manufacturing"]},
+{q:"What type of facility is a hospital or doctor’s office?",a:"Health care + public trust",o:["Health care + public trust","Emergency services","Government","Critical infrastructure"]},
+{q:"What type of facility is concrete, steel, wood, brick?",a:"Critical manufacture",o:["Critical manufacture","Commercial","Health sector","Energy sector"]},
+{q:"What is not a chemical facility?",a:"Nuclear waste facility",o:["Nuclear waste facility","Chemical plant","Refinery","Manufacturing lab"]},
+{q:"What is a government facility?",a:"City hall, federal building",o:["City hall, federal building","Hospital","Sports arena","Private business"]},
+{q:"What is a HOT zone?",a:"Area immediately in hazmat incident",o:["Area immediately in hazmat incident","Command post","Decontamination area","Staging area"]},
+{q:"What is a warm zone?",a:"Area of decontamination",o:["Area of decontamination","Incident origin","Command post","Perimeter"]},
+{q:"What is a cold zone?",a:"Area where command post is",o:["Area where command post is","Hazard source","Decontamination area","Impact zone"]},
+{q:"What does the Immigration Reform and Control Act of 1986 state?",a:"Employer must verify employee eligibility",o:["Employer must verify employee eligibility","Police verify citizenship","Employees must carry documents","Border patrol authority"]},
+{q:"What document cannot determine citizenship?",a:"Driver’s license",o:["Driver’s license","Passport","Birth certificate","Naturalization papers"]},
+{q:"Who determines if someone is here illegally?",a:"Immigration officer",o:["Immigration officer","Local police","Federal judge","Employer"]},
+{q:"What DHS command center supports LEO immigration checks?",a:"LESC",o:["LESC","ICE","CBP","FBI"]},
+{q:"How is LESC contacted?",a:"NLETS / NCLEAN",o:["NLETS / NCLEAN","911","ICE hotline","NCIC"]},
+{q:"Can someone be detained indefinitely for immigration status?",a:"No",o:["No","Yes","Only felons","Only undocumented"]},
+{q:"Which agency handles alien smuggling & trafficking?",a:"Homeland Security Investigations",o:["Homeland Security Investigations","FBI","DEA","Border Patrol"]},
+{q:"What allows deportation relief (bail)?",a:"Sentence under one year",o:["Sentence under one year","No criminal history","U.S. family","Asylum request"]},
+{q:"Foreign national mandatory notification arrest?",a:"Notify consular official",o:["Notify consular official","Ask supervisor","Delay notification","Notify only if requested"]},
+{q:"Homeland Security Act year & purpose?",a:"2002 – coordinate strategy against terrorism",o:["2002 – coordinate strategy against terrorism","2001 – create DHS","2005 – border control","1999 – intelligence reform"]},
+{q:"What does the FBI fall under?",a:"Department of Justice",o:["Department of Justice","Department of Homeland Security","Department of Defense","Treasury"]},
+{q:"PA Office of Homeland Security falls under?",a:"PA State Police",o:["PA State Police","Attorney General","Governor’s Office","DHS"]},
+{q:"What is SAR?",a:"Suspicious Activity Report",o:["Suspicious Activity Report","Special Arrest Record","Security Alert Report","Strategic Analysis Review"]},
+{q:"Two SAR portals?",a:"FBI eGuardian & PaCIC",o:["FBI eGuardian & PaCIC","NCIC & CLEAN","ICE & DHS","NLETS & LESC"]},
+{q:"Federal fusion center serving PA?",a:"Middle Atlantic–Great Lakes RISS",o:["Middle Atlantic–Great Lakes RISS","PaCIC","NCIC","DHS Fusion"]},
+{q:"State fusion center & service not provided?",a:"PaCIC – no training",o:["PaCIC – no training","PaCIC – no intel","PaCIC – no arrests","PaCIC – no SAR"]},
+{q:"Automatic screening during minor traffic stop?",a:"Terrorist Screening Center",o:["Terrorist Screening Center","FBI","DHS","ICE"]},
+{q:"NCIC stands for?",a:"National Crime Information Center",o:["National Crime Information Center","National Criminal Intelligence Command","National Citizen ID Center","National Crime Investigation Command"]},
+{q:"RISS centers total in US?",a:"6",o:["6","4","8","10"]},
+{q:"What is NOT a PaCIC service?",a:"Training",o:["Training","Link analysis","Investigative support","Intelligence summaries"]},
+{q:"Functions of fusion centers?",a:"Link, commodity, financial, communication, crime analysis",o:["Link, commodity, financial, communication, crime analysis","Arrests","Court prosecution","Border enforcement"]},
+{q:"Energy sectors?",a:"Electricity, petroleum, natural gas",o:["Electricity, petroleum, natural gas","Solar and wind","Coal only","Hydro only"]},
+{q:"Who do you always notify?",a:"Police radio",o:["Police radio","Supervisor only","DHS","FBI"]},
+{q:"Types of ideologies?",a:"Secular and religious",o:["Secular and religious","Political only","Extremist only","Domestic only"]}
+];
+
+const quizDiv = document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+    let opts=[...q.o].sort(()=>Math.random()-0.5);
+    let html=`<div class="question"><p>${i+1}. ${q.q}</p>`;
+    opts.forEach(o=>{
+        html+=`<label><input type="radio" name="q${i}" value="${o}"> ${o}</label><br>`;
+    });
+    html+=`<div id="fb${i}"></div></div>`;
+    quizDiv.innerHTML+=html;
+});
+
+function submitQuiz(){
+    let score=0;
+    questions.forEach((q,i)=>{
+        let sel=document.querySelector(`input[name="q${i}"]:checked`);
+        let fb=document.getElementById(`fb${i}`);
+        if(sel){
+            if(sel.value===q.a){
+                score++;
+                fb.innerHTML="<span class='correct'>✔ Correct</span>";
+            } else {
+                fb.innerHTML=`<span class='incorrect'>✖ Incorrect. Correct answer: ${q.a}</span>`;
+            }
+        }
+    });
+    document.getElementById("score").innerHTML=`Final Score: ${score} / ${questions.length}`;
+}
+</script>
+
+</body>
+</html>
